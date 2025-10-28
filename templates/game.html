@@ -1,63 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Start the Game</title>
     <style>
-        #game-container{
+        #game-container {
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             height: 100vh;
         }
-        #game-screen{
+
+        #game-screen {
             display: grid;
-            gap:0;
+            gap: 0;
             justify-content: space-between;
             width: 250px;
             height: 250px;
         }
-        .game-box{
+
+        .game-box {
             width: 50px;
             height: 50px;
             border: 1px solid black;
         }
-        
-        .line-h-wrapper, .line-v-wrapper, .dot-wrapper{
+
+        .line-h-wrapper,
+        .line-v-wrapper,
+        .dot-wrapper {
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        .dot{
-            margin-left:1px;
+        .dot {
+            margin-left: 1px;
             border: 1px solid black;
             width: 2px;
             height: 2px;
             background-color: black;
             border-radius: 50%;
-            
+
         }
-        .line-h{
+
+        .line-h {
             margin: 2px;
             width: 45px;
             height: 2px;
             border-radius: 1px;
             background-color: rgb(170, 170, 170);
         }
-        .line-v{
+
+        .line-v {
             margin: 2px;
             width: 2px;
             height: 45px;
             border-radius: 1px;
             background-color: rgb(170, 170, 170);
         }
-
     </style>
 </head>
+
 <body>
     <div id="game-container">
         <div id="game-header">
@@ -68,4 +75,5 @@
     </div>
     <script src="../js/game.js"></script>
 </body>
+
 </html>
