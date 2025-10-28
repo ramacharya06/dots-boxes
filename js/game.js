@@ -148,7 +148,6 @@ function scoreUpdater() {
     for (let i of players) {
         score.innerHTML += `<h2>${i.name} : ${i.score}</h2>`;
     }
-    score.innerHTML += `<h2>Move : ${move}</h2>`;
 }
 
 function gameheadUpdater() {
@@ -197,7 +196,6 @@ function designGame() {
     for (let i of players) {
         score.innerHTML += `<h2>${i.name} : ${i.score}</h2>`;
     }
-    score.innerHTML += `<h2>Move : ${move}</h2>`;
 }
 
 // Add a single click listener to the entire game board
@@ -219,13 +217,11 @@ game.addEventListener("click", function (event) {
             horizontalLines[row][col] = players[move % 2].color;
             clickedElement.style.backgroundColor = players[move % 2].color;
             clickedElement.style.pointerEvents = "none";
-            clickedElement.style.cursor = "not-allowed";
             isCompleteBox(row, col, (layout = "horizontal"));
         } else if (isVerticalLine) {
             verticalLines[row][col] = players[move % 2].color;
             clickedElement.style.backgroundColor = players[move % 2].color;
             clickedElement.style.pointerEvents = "none";
-            clickedElement.style.cursor = "not-allowed";
             isCompleteBox(row, col, (layout = "vertical"));
         }
         // console.log(row, col);
