@@ -14,7 +14,7 @@
         }
         #game-screen{
             display: grid;
-
+            gap:0;
             justify-content: space-between;
             width: 250px;
             height: 250px;
@@ -24,13 +24,22 @@
             height: 50px;
             border: 1px solid black;
         }
+        
+        .line-h-wrapper, .line-v-wrapper, .dot-wrapper{
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
         .dot{
+            margin-left:1px;
             border: 1px solid black;
             width: 2px;
             height: 2px;
             background-color: black;
             border-radius: 50%;
+            
         }
         .line-h{
             margin: 2px;
@@ -46,6 +55,7 @@
             border-radius: 1px;
             background-color: rgb(170, 170, 170);
         }
+
     </style>
 </head>
 <body>
