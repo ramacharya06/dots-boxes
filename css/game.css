@@ -1,0 +1,84 @@
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#game-screen {
+    display: grid;
+    gap: 0;
+    justify-content: space-between;
+    width: 250px;
+    height: 250px;
+}
+
+.game-box {
+    width: 50px;
+    height: 50px;
+    border: 1px solid black;
+}
+
+.line-h-wrapper,
+.line-v-wrapper,
+.dot-wrapper {
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 3px;
+    width: auto;
+    height: auto;
+}
+
+.dot {
+    margin-left: 1px;
+    border: 1px solid black;
+    width: 2px;
+    height: 2px;
+    background-color: black;
+    border-radius: 50%;
+
+}
+
+.box-space {
+    border-radius: 5px;
+}
+
+.line-h {
+    margin: 2px;
+    width: 45px;
+    height: 2px;
+    border-radius: 1px;
+    background-color: rgb(170, 170, 170);
+}
+
+.line-v {
+    margin: 2px;
+    width: 2px;
+    height: 45px;
+    border-radius: 1px;
+    background-color: rgb(170, 170, 170);
+}
+
+.line-h-wrapper:hover
+{
+    background-color: #000000;
+}
+.line-v-wrapper:hover 
+{
+    background-color: #000000;
+}
+
+#winscreen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 300px;
+    border: #000000 solid 2px;
+    border-radius: 5px;
+}
