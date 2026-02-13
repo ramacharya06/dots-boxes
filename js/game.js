@@ -1,17 +1,22 @@
 // parameters for the game
 "use strict";
+
 let header = document.getElementById("game-header");
 let game = document.getElementById("game-screen");
 let score = document.getElementById("game-score");
 
-let box_size = 5;
+// Read settings from localStorage
+let box_size = parseInt(localStorage.getItem("box_size")) || 5;
+let numofplayers = parseInt(localStorage.getItem("num_players")) || 2;
+
 let horizontalLines;
 let verticalLines;
 let gamehead = "";
 let move = 0;
 let playermove = 0;
-let numofplayers = 2;
-let players = [],  colors = ["red","yellow","green","blue","black"];
+let players = [];
+let colors = ["red", "yellow", "green", "blue", "black"];
+
 // Creates the data matrices based on the global box_size.
 function initializeMatrices() {
     // Create the horizontal lines matrix: (box_size + 1) rows, box_size columns
@@ -149,44 +154,49 @@ function isCompleteBox(row, col, layout) {
 }
 
 function scoreUpdater() {
-    // update the score board
-    score.innerHTML = "";
-    score.style.display = "flex";
-    score.style.justifyContent = "space-between";
-    score.style.width = "250px";
-    for (let i of players) {
-        score.innerHTML += `<h2>${i.name} : ${i.score}</h2>`;
-    }
+  score.innerHTML = "";
+  score.style.display = "flex";
+  score.style.justifyContent = "space-between";
+  score.style.width = "100%";
+  score.style.flexWrap = "wrap";
+
+  for (let p of players) {
+    score.innerHTML += `<h2 style="color:${p.color}; margin:5px 10px;">${p.name}: ${p.score}</h2>`;
+  }
 }
 
 function gameheadUpdater() {
     // update the game heading
     if (move === box_size * (box_size - 1) * 2) {
-        let max = 0;
-        let id = -1;
-        let b = false;
-
-        for(let i = 0; i < numofplayers; i++){
-            let player = players[i]
-            if (max < player.score) {
-                max = player.score;
-                id = player.id;
-                b = false;
-            }
-            else if (max == player.score) {
-                b = true;
-            }
-        }
-
-        if (b) {
-            gamehead = "Draw";
-        } else {
-            gamehead = `Player ${id} Wins`;
-        }
-    } else {
-        gamehead = `Player's ${playermove + 1} Turn`;
+    let max = 0;
+    let winners = [];
+    for (let p of players) {
+        if (p.score > max) max = p.score;
     }
+    winners = players.filter(p => p.score === max);
+
+    if (winners.length > 1) {
+        gamehead = "Draw!";
+    } else {
+        gamehead = `${winners[0].name} Wins!`;
+    }
+
     header.innerHTML = `<h1>${gamehead}</h1>`;
+
+    // Save scores to localStorage for result.html
+    localStorage.setItem("player_scores", JSON.stringify(players));
+
+    // Redirect to result page after 2 seconds
+    setTimeout(() => {
+        window.location.href = "result.html";
+    }, 2000);
+
+    return;
+   } else {
+    gamehead = `<span style="color:${players[playermove].color};">${players[playermove].name}</span>'s Turn`;
+    header.innerHTML = `<h1>${gamehead}</h1>`;
+   }
+
 }
 
 // TODO add the end screen for win
@@ -195,22 +205,32 @@ function gameheadUpdater() {
 // TODO music mute and not
 // TODO easy med hard random
 
-function setupPlayers(){
-    // setting up players settings
-    players = [];
+function setupPlayers() {
+  // Load saved players from localStorage
+  const savedPlayers = JSON.parse(localStorage.getItem("players_info"));
+  players = [];
 
+  if (savedPlayers && savedPlayers.length > 0) {
+    // Use the data from start.js
+    players = savedPlayers.map((p, i) => ({
+      id: i + 1,
+      name: p.name || `Player ${i + 1}`,
+      score: 0,
+      color: p.color || colors[i],
+    }));
+  } else {
+    // Fallback if no data found
     for (let i = 0; i < numofplayers; i++) {
-        players.push(
-            {
-            id: i+1,
-            name: `Player ${i+1}`,
-            score: 0,
-            color: colors[i],
-            }
-        )
-        
+      players.push({
+        id: i + 1,
+        name: `Player ${i + 1}`,
+        score: 0,
+        color: colors[i],
+      });
     }
+  }
 }
+
 
 function designGame() {
     // design of the game

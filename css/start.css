@@ -1,0 +1,175 @@
+* {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  height: 100vh;
+  /* margin: 0; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #222;
+
+  margin: 0;
+  height: 100vh;
+  background-color: #cfdbe5; 
+  background-image: radial-gradient(rgba(0, 0, 0, 0.5) 2px, transparent 2px);
+  background-size: 30px 30px;
+}
+
+.start-container {
+  background: white;
+  padding: 40px 60px;
+  border-radius: 40px;
+  box-shadow:
+  0 4px 10px rgba(0, 0, 0, 0.2),
+  0 0 15px rgba(0, 150, 255, 0.3);
+
+  text-align: center;
+  width: 600px;
+  animation: fadeIn 0.8s ease-in;
+}
+
+.title {
+  margin-bottom: 25px;
+  color: #333;
+  font-size: 2em;
+  letter-spacing: 1px;
+
+  border: 2px solid #007BFF;
+  background-color: #EAF2FF;
+  padding: 12px 20px;
+  border-radius: 10px; 
+  display: inline-block;
+}
+
+.form-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+label {
+  margin: 10px 0 5px;
+  font-weight: 500;
+  color: #444;
+}
+
+input[type="number"] {
+  width: 80px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 2px solid #74b9ff;
+  text-align: center;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+input[type="number"]:focus {
+  border-color: #0984e3;
+  outline: none;
+}
+
+button {
+  margin-top: 20px;
+  background: linear-gradient(to right, #00b09b, #96c93d);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(to right, #00a076, #7bb83d);
+}
+
+/* 🎮 Player setup row layout */
+#player-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.player-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f7faff;
+  border: 2px solid #dfe6f0;
+  border-radius: 15px;
+  padding: 10px 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.player-input label {
+  font-weight: 600;
+  color: #333;
+  margin-right: 8px;
+}
+
+.player-input input[type="text"] {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 2px solid #74b9ff;
+  font-size: 15px;
+  margin-right: 10px;
+}
+
+/* 🎨 Color picker (inline circles) */
+.color-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-option {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.color-option:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+}
+
+.color-option.selected {
+  border: 3px solid #222;
+  box-shadow: 0 0 10px rgba(0, 150, 255, 0.5);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 400px) {
+  .start-container {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  .title {
+    font-size: 1.6em;
+  }
+}
